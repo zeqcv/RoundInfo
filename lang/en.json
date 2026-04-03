@@ -1,0 +1,3 @@
+{
+  "roundInfo": "{lime}{Server.CurrentRound}. Round {default}| Harita: {red}{Server.BeautifiedMapName} {default}| Oyuncular: {yellow}{Server.Players}{default}/{yellow}{Server.MaxPlayers}"
+}
