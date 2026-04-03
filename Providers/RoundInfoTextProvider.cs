@@ -6,7 +6,10 @@ namespace RoundInfo.Providers
     public static class RoundInfoTextProvider
     {
         private const string DefaultLanguage = "en";
-        private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
+        private static readonly JsonSerializerOptions JsonOptions = new()
+        {
+            PropertyNameCaseInsensitive = true,
+        };
         private static readonly Dictionary<string, string> Cache = new(StringComparer.OrdinalIgnoreCase);
 
         public static string GetRoundInfoText(string language)
@@ -21,7 +24,9 @@ namespace RoundInfo.Providers
 
         private static bool TryLoadLanguage(string language, out string message)
         {
-            var normalizedLanguage = string.IsNullOrWhiteSpace(language) ? DefaultLanguage : language.ToLowerInvariant();
+            var normalizedLanguage = string.IsNullOrWhiteSpace(language)
+                ? DefaultLanguage
+                : language.ToLowerInvariant();
 
             if (Cache.TryGetValue(normalizedLanguage, out message!))
             {
@@ -62,7 +67,8 @@ namespace RoundInfo.Providers
         private static string GetLanguageDirectory()
         {
             var assemblyDirectory =
-                Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? AppContext.BaseDirectory;
+                Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)
+                ?? AppContext.BaseDirectory;
 
             return Path.Combine(assemblyDirectory, "lang");
         }

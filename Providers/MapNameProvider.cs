@@ -5,7 +5,9 @@ namespace RoundInfo.Providers
 {
     public static class MapNameProvider
     {
-        private static readonly Lazy<IReadOnlyDictionary<string, string>> MapNames = new(LoadMapNames);
+        private static readonly Lazy<IReadOnlyDictionary<string, string>> MapNames = new(
+            LoadMapNames
+        );
 
         public static string GetDisplayName(string mapName)
         {
@@ -17,7 +19,9 @@ namespace RoundInfo.Providers
 
         private static IReadOnlyDictionary<string, string> LoadMapNames()
         {
-            var candidatePaths = GetCandidatePaths().Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            var candidatePaths = GetCandidatePaths()
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
             var mapFilePath = candidatePaths.FirstOrDefault(File.Exists);
 
             if (string.IsNullOrWhiteSpace(mapFilePath))
@@ -59,7 +63,8 @@ namespace RoundInfo.Providers
         private static IEnumerable<string> GetCandidatePaths()
         {
             var assemblyDirectory =
-                Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? AppContext.BaseDirectory;
+                Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)
+                ?? AppContext.BaseDirectory;
 
             yield return Path.Combine(assemblyDirectory, "maps.json");
             yield return Path.Combine(AppContext.BaseDirectory, "maps.json");
@@ -72,10 +77,36 @@ namespace RoundInfo.Providers
 
             foreach (var rootDirectory in GetSearchRoots())
             {
-                yield return Path.Combine(rootDirectory, "addons", "counterstrikesharp", "plugins", "RoundInfo", "maps.json");
-                yield return Path.Combine(rootDirectory, "addons", "counterstrikesharp", "plugins", "roundinfo", "maps.json");
-                yield return Path.Combine(rootDirectory, "counterstrikesharp", "plugins", "RoundInfo", "maps.json");
-                yield return Path.Combine(rootDirectory, "counterstrikesharp", "plugins", "roundinfo", "maps.json");
+                yield return Path.Combine(
+                    rootDirectory,
+                    "addons",
+                    "counterstrikesharp",
+                    "plugins",
+                    "RoundInfo",
+                    "maps.json"
+                );
+                yield return Path.Combine(
+                    rootDirectory,
+                    "addons",
+                    "counterstrikesharp",
+                    "plugins",
+                    "roundinfo",
+                    "maps.json"
+                );
+                yield return Path.Combine(
+                    rootDirectory,
+                    "counterstrikesharp",
+                    "plugins",
+                    "RoundInfo",
+                    "maps.json"
+                );
+                yield return Path.Combine(
+                    rootDirectory,
+                    "counterstrikesharp",
+                    "plugins",
+                    "roundinfo",
+                    "maps.json"
+                );
             }
         }
 
@@ -93,7 +124,10 @@ namespace RoundInfo.Providers
 
             foreach (var propertyName in propertyNames)
             {
-                var property = pluginType.GetProperty(propertyName, BindingFlags.Public | BindingFlags.Instance);
+                var property = pluginType.GetProperty(
+                    propertyName,
+                    BindingFlags.Public | BindingFlags.Instance
+                );
                 var value = property?.GetValue(plugin) as string;
 
                 if (string.IsNullOrWhiteSpace(value))
@@ -139,13 +173,18 @@ namespace RoundInfo.Providers
                     var match = Directory
                         .EnumerateFiles(root, "maps.json", SearchOption.AllDirectories)
                         .FirstOrDefault(path =>
-                            path.Contains($"{Path.DirectorySeparatorChar}counterstrikesharp{Path.DirectorySeparatorChar}plugins{Path.DirectorySeparatorChar}", StringComparison.OrdinalIgnoreCase)
+                            path.Contains(
+                                $"{Path.DirectorySeparatorChar}counterstrikesharp{Path.DirectorySeparatorChar}plugins{Path.DirectorySeparatorChar}",
+                                StringComparison.OrdinalIgnoreCase
+                            )
                             || path.Contains($"{Path.DirectorySeparatorChar}plugins{Path.DirectorySeparatorChar}", StringComparison.OrdinalIgnoreCase)
                         );
 
                     if (!string.IsNullOrWhiteSpace(match))
                     {
-                        RoundInfoPlugin.LogInformation($"[RoundInfo] maps.json found by search: {match}");
+                        RoundInfoPlugin.LogInformation(
+                            $"[RoundInfo] maps.json found by search: {match}"
+                        );
                         return match;
                     }
                 }

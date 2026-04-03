@@ -73,27 +73,24 @@ namespace RoundInfo.Utils
             var rawMapName = Server.MapName ?? "unknown";
             var beautifiedMapName = FormatMapName(rawMapName);
 
-
-
             // New placeholders are grouped to be easier to understand in language files.
             var result = message
-                  .Replace("{Server.Hostname}", hostname)
-                  .Replace("{Server.IP}", ip)
-                  .Replace("{Server.Port}", port.ToString())
-                  .Replace("{Server.Address}", serverIp)
-                  .Replace("{Server.MapName}", rawMapName)
-                  .Replace("{Server.BeautifiedMapName}", beautifiedMapName)
-                  .Replace("{Server.Players}", connectedPlayers.ToString())
-                  .Replace("{Server.MaxPlayers}", Server.MaxPlayers.ToString())
-                  .Replace("{Server.CurrentRound}", currentRound.ToString())
-                  .Replace("{Server.MaxRounds}", maxRounds.ToString())
-                  .Replace("{Server.TScore}", ttScore.ToString())
-                  .Replace("{Server.CTScore}", ctScore.ToString());
+                .Replace("{Server.Hostname}", hostname)
+                .Replace("{Server.IP}", ip)
+                .Replace("{Server.Port}", port.ToString())
+                .Replace("{Server.Address}", serverIp)
+                .Replace("{Server.MapName}", rawMapName)
+                .Replace("{Server.BeautifiedMapName}", beautifiedMapName)
+                .Replace("{Server.Players}", connectedPlayers.ToString())
+                .Replace("{Server.MaxPlayers}", Server.MaxPlayers.ToString())
+                .Replace("{Server.CurrentRound}", currentRound.ToString())
+                .Replace("{Server.MaxRounds}", maxRounds.ToString())
+                .Replace("{Server.TScore}", ttScore.ToString())
+                .Replace("{Server.CTScore}", ctScore.ToString());
 
             if (player != null)
             {
-                result = result
-                    .Replace("{Player.Name}", PlayerUtils.GetPlayerNickname(player));
+                result = result.Replace("{Player.Name}", PlayerUtils.GetPlayerNickname(player));
             }
 
             return result;
