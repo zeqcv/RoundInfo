@@ -177,7 +177,10 @@ namespace RoundInfo.Providers
                                 $"{Path.DirectorySeparatorChar}counterstrikesharp{Path.DirectorySeparatorChar}plugins{Path.DirectorySeparatorChar}",
                                 StringComparison.OrdinalIgnoreCase
                             )
-                            || path.Contains($"{Path.DirectorySeparatorChar}plugins{Path.DirectorySeparatorChar}", StringComparison.OrdinalIgnoreCase)
+                            || path.Contains(
+                                $"{Path.DirectorySeparatorChar}plugins{Path.DirectorySeparatorChar}",
+                                StringComparison.OrdinalIgnoreCase
+                            )
                         );
 
                     if (!string.IsNullOrWhiteSpace(match))

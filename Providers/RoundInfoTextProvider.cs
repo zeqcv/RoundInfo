@@ -10,16 +10,16 @@ namespace RoundInfo.Providers
         {
             PropertyNameCaseInsensitive = true,
         };
-        private static readonly Dictionary<string, string> Cache = new(StringComparer.OrdinalIgnoreCase);
+        private static readonly Dictionary<string, string> Cache = new(
+            StringComparer.OrdinalIgnoreCase
+        );
 
         public static string GetRoundInfoText(string language)
         {
             // Try the player's language first, then fall back to English.
-            return TryLoadLanguage(language, out var message)
-                ? message
-                : TryLoadLanguage(DefaultLanguage, out var fallbackMessage)
-                    ? fallbackMessage
-                    : "{lime}{Server.CurrentRound}. Round {default}| Harita: {red}{Server.BeautifiedMapName} {default}| Oyuncular: {yellow}{Server.Players}{default}/{yellow}{Server.MaxPlayers}";
+            return TryLoadLanguage(language, out var message) ? message
+                : TryLoadLanguage(DefaultLanguage, out var fallbackMessage) ? fallbackMessage
+                : "{lime}{Server.CurrentRound}. Round {default}| Harita: {red}{Server.BeautifiedMapName} {default}| Oyuncular: {yellow}{Server.Players}{default}/{yellow}{Server.MaxPlayers}";
         }
 
         private static bool TryLoadLanguage(string language, out string message)
@@ -33,7 +33,10 @@ namespace RoundInfo.Providers
                 return true;
             }
 
-            var languageFilePath = Path.Combine(GetLanguageDirectory(), $"{normalizedLanguage}.json");
+            var languageFilePath = Path.Combine(
+                GetLanguageDirectory(),
+                $"{normalizedLanguage}.json"
+            );
 
             if (!File.Exists(languageFilePath))
             {
